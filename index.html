@@ -46,7 +46,11 @@ async function open(raw){
 function start(html){
   window.fetch=function(u,o){var n=typeof u==='string'?u.replace(/^\.\//,''):null;
     if(n&&idx[n])return dec(idx[n]);return ofetch(u,o)};
-  html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.json">')
+  // errori visibili a schermo (sull'iPad non c'è la console)
+  var ERR='<script>(function(){function s(t){var l=document.getElementById("load");if(l){l.style.display="block";l.textContent="Errore: "+t}}'+
+   'addEventListener("error",function(e){s((e.message||"risorsa non caricata")+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":""))},true);'+
+   'addEventListener("unhandledrejection",function(e){s(e.reason&&e.reason.message||String(e.reason))})})()<\/script>';
+  html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.json">'+ERR)
            .replace(/<title>[^<]*<\/title>/,'<title>Viewer</title>');
   document.open();document.write(html);document.close()}
 var m=document.getElementById('m');
